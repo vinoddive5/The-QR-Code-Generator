@@ -1,0 +1,139 @@
+﻿
+@{
+    Layout = null;
+}
+
+@model QR_Code_Generator.Models.QRCodeModel
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>CreateQRCode</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
+        body {
+            background-color: aliceblue;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding:40px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-size: x-large;
+            border-bottom: 3px solid black;
+            padding-bottom: 20px;
+        }
+
+        .qrcode {
+            margin: 50px;
+            flex: 1;
+        }
+
+       .qrcode label {
+            display: block;
+            font-family: Arial;
+            
+       }
+
+        .qrcode input[type="text"] {
+            width: 250px;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+      
+        .qrcode input[type="submit"] {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: steelblue;
+            color: white;
+            cursor: pointer;
+            margin-left:10px;
+        }
+
+
+        .generateqr {
+            display: flex;
+            align-items: flex-start;
+            gap: 45px;
+            margin-top: 45px;
+        }
+
+        .url-details a {
+            color: steelblue;
+            text-decoration: none;
+        }
+
+        .url-details a:hover {
+            color: blue;
+            text-decoration: underline;
+        }
+
+        .url-details label
+        {
+            color:gray;
+        }
+
+        footer {
+            color: black;
+            text-align: center;
+            padding: 15px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>The QR Code Generator</h2>
+    </header>
+
+    <div class="qrcode">
+        @using (Html.BeginForm())
+        {
+            @Html.Label("Enter website or page link: ")<br />
+
+            @Html.TextBoxFor(model => model.QRCodeText, new { placeholder = "https://www.example.com", required = "required" })
+
+            <input type="submit" value="Generate QR Code" class="btn btn-default" />
+
+            if (!string.IsNullOrEmpty(Model.QRImageUrl))
+            {
+                <div class="generateqr">
+                    <img height="250" width="250" src="@Model.QRImageUrl" />
+
+                    <div class="url-details">
+                        @Html.Label("Scan this QR code to open:")
+
+                        <a href="@Model.QRCodeText" target="_blank" id="websiteLink"></a>
+                    </div>
+
+                </div>
+            }
+        }
+
+    </div>
+
+    <script>
+            var link = document.getElementById("websiteLink");
+
+            if (link) {
+                var url = link.href;
+                var domain = new URL(url).hostname;
+
+                link.innerText = domain;
+            }
+    </script>
+
+    <footer>
+        <p>&copy; 2026 The QR Code Generator</p>
+    </footer>
+</body>
+</html>
